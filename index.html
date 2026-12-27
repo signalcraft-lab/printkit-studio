@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrintKit Studio — Free 300 DPI Print Ratio, Delivery PDF &amp; Size Chart Packager</title>
+    <meta
+      name="description"
+      content="Free 100% browser-local tool for digital wall art sellers (Etsy, Gumroad, Shopify). Export true 300 DPI 5-ratio JPEGs, clickable 20MB-bypass delivery PDFs, and 2000x2000 print size charts in one ZIP. Zero uploads, zero watermarks."
+    />
+    <meta name="theme-color" content="#0B1220" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">PK</span>
+          <div>
+            <strong>PrintKit Studio</strong>
+            <span class="brand-sub">300 DPI Print Packager</span>
+          </div>
+        </div>
+        <div class="privacy-pill" title="All image, PDF, and ZIP processing runs locally in your browser">
+          <span class="dot"></span>
+          100% Browser-Local &bull; Files Never Leave Your Device
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Turn 1 Artwork Into a Complete 300 DPI Listing Pack in 30 Seconds</h1>
+        <p class="hero-lead">
+          Built for Etsy, Gumroad &amp; Shopify printable sellers. Convert your artwork into
+          <strong>true 300 DPI</strong> 5-ratio JPEGs, generate a clickable
+          <strong>Thank You &amp; Download Link PDF</strong> (for the 20 MB limit), and export a
+          <strong>2000×2000 Included Print Sizes chart</strong> — all in one structured ZIP. No
+          ads, no signup, no server uploads.
+        </p>
+      </section>
+
+      <section class="studio-grid">
+        <!-- Step 1: Artwork Dropzone -->
+        <div class="card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h2>Drop Your Artwork</h2>
+          </div>
+
+          <label id="dropzone" class="dropzone" for="artworkInput">
+            <input id="artworkInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+            <div id="dropPrompt" class="drop-prompt">
+              <div class="drop-icon">&#128444;</div>
+              <p><strong>Drag &amp; drop JPG, PNG, or WebP</strong></p>
+              <span>or click to browse &bull; processed locally in memory</span>
+            </div>
+            <div id="artworkPreviewWrap" class="preview-wrap hidden">
+              <img id="artworkPreview" alt="Uploaded artwork preview" />
+              <div id="artworkMeta" class="artwork-meta"></div>
+            </div>
+          </label>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="baseSlugInput">Output File Prefix</label>
+              <input id="baseSlugInput" type="text" value="botanical_print" placeholder="e.g. minimalist_sun_art" />
+            </div>
+            <div class="field">
+              <label for="cropAnchorSelect">Crop Alignment</label>
+              <select id="cropAnchorSelect">
+                <option value="center" selected>Center (Recommended)</option>
+                <option value="top">Top Anchor</option>
+                <option value="bottom">Bottom Anchor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="jpegQualityRange">JPEG Quality (<span id="qualityVal">92</span>%)</label>
+              <input id="jpegQualityRange" type="range" min="75" max="98" value="92" />
+            </div>
+            <div class="field">
+              <label for="scaleModeSelect">Output Resolution Mode</label>
+              <select id="scaleModeSelect">
+                <option value="1" selected>Full Pro 300 DPI (Up to 24×36&quot;)</option>
+                <option value="0.5">Compact 300 DPI (Fast / Smaller MB)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: 3-in-1 Output Settings -->
+        <div class="card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h2>Configure 3-in-1 Pack</h2>
+          </div>
+
+          <div class="sub-block">
+            <h3>A. 5 Standard 300 DPI Print Ratios</h3>
+            <div id="ratioChecklist" class="ratio-list"></div>
+          </div>
+
+          <div class="sub-block">
+            <div class="toggle-head">
+              <h3>B. Clickable Delivery PDF (20 MB Limit Bypass)</h3>
+              <label class="switch">
+                <input id="includePdfToggle" type="checkbox" checked />
+                <span>Include PDF</span>
+              </label>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="shopNameInput">Shop / Studio Name</label>
+                <input id="shopNameInput" type="text" value="Studio Atelier" placeholder="Your Shop Name" />
+              </div>
+              <div class="field">
+                <label for="accentColorInput">Brand Accent</label>
+                <input id="accentColorInput" type="color" value="#0E7490" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="productTitleInput">Listing Title</label>
+              <input id="productTitleInput" type="text" value="Minimalist Botanical Wall Art Set" />
+            </div>
+            <div class="field">
+              <label for="downloadUrlInput">Cloud Download Link (Google Drive / Dropbox)</label>
+              <input id="downloadUrlInput" type="url" value="https://drive.google.com/drive/folders/your-link" />
+            </div>
+            <p class="hint-upsell">
+              Theme: <strong>Clean Minimal (Free)</strong> &bull; Need 6 designer themes &amp; 20-file batch mode?
+              <a href="#launch-kit">See the $12 Launch Kit &darr;</a>
+            </p>
+          </div>
+
+          <div class="sub-block">
+            <div class="toggle-head">
+              <h3>C. Listing Gallery Size Chart (2000×2000 PNG)</h3>
+              <label class="switch">
+                <input id="includeChartToggle" type="checkbox" checked />
+                <span>Include Chart</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Export & Limit Checker -->
+      <section class="card action-card">
+        <div class="action-bar">
+          <div>
+            <div class="step-head">
+              <span class="step-num">3</span>
+              <h2>Generate &amp; Check Marketplace Limits</h2>
+            </div>
+            <p id="statusText" class="status-text">Drop an artwork above to unlock 1-click ZIP packaging.</p>
+          </div>
+          <button id="generateBtn" class="btn-primary" disabled>Build 300 DPI Listing ZIP</button>
+        </div>
+
+        <div id="limitReportBox" class="limit-box hidden"></div>
+      </section>
+
+      <!-- Non-spammy $12 Gumroad Digital Product Card -->
+      <section id="launch-kit" class="card kit-card">
+        <div class="kit-badge">OPTIONAL PRO BUNDLE &bull; ONE-TIME $12</div>
+        <h2>Launching More Than 5 Printables This Week?</h2>
+        <p>
+          PrintKit Studio's core 1-artwork packager is free forever with zero watermarks. If you want to
+          save hours scaling your shop, grab the <strong>Digital Print Shop Launch Kit (2026 Edition)</strong>:
+        </p>
+        <ul class="kit-list">
+          <li><strong>2026 Fee, Profit &amp; Pricing Calculator</strong> (Excel &amp; Google Sheets with Offsite Ads math)</li>
+          <li><strong>12 High-Converting Listing Graphic Templates</strong> (Editable SVG/Canva-ready)</li>
+          <li><strong>6 Designer "Thank You &amp; Download Link" PDF Themes</strong> (Boho, Modern, Vintage, Kids &amp; more)</li>
+          <li><strong>Wall Art SEO Title &amp; 13-Tag Swipe File</strong> for faster listing creation</li>
+          <li><strong>Offline Bulk Edition (.html)</strong> — batch process up to 20 artworks + save shop presets locally</li>
+        </ul>
+        <a
+          id="gumroadCta"
+          class="btn-secondary"
+          href="https://gumroad.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get the Digital Print Shop Launch Kit ($12 on Gumroad) &rarr;
+        </a>
+        <p class="kit-footnote">No subscriptions. Instant ZIP download. Works 100% offline.</p>
+      </section>
+
+      <!-- SEO Value Guides -->
+      <section class="guides-grid" aria-label="Printable Seller Guides">
+        <article class="card guide">
+          <h3>Why Most Free Resizers Output 72 DPI (And How True 300 DPI Works)</h3>
+          <p>
+            Standard browser canvases export JPEGs stamped at 72 or 96 DPI even when the pixel count is high,
+            causing online print shops to flash low-resolution warnings. PrintKit Studio patches the
+            <code>JFIF APP0</code> binary header directly in your browser memory to write authentic
+            <code>300 DPI</code> density metadata without uploading your art.
+          </p>
+        </article>
+        <article class="card guide">
+          <h3>How to Bypass the 20 MB / 5-File Upload Limit Safely</h3>
+          <p>
+            Five 300 DPI wall-art files frequently exceed 20 MB each. Upload your high-resolution
+            <code>print-files/</code> folder to Google Drive or Dropbox, paste the share URL into Step 2,
+            and attach our &lt;300 KB clickable Thank You PDF to your listing so buyers download cleanly on
+            any device.
+          </p>
+        </article>
+        <article class="card guide">
+          <h3>The 5 Standard Wall Art Aspect Ratios Explained</h3>
+          <p>
+            Covering <strong>2:3</strong> (up to 24×36&quot;), <strong>3:4</strong> (up to 18×24&quot;),
+            <strong>4:5</strong> (up to 16×20&quot;), <strong>11×14&quot;</strong>, and
+            <strong>ISO A1–A5</strong> lets customers print over 20 frame sizes worldwide without awkward
+            trimming or distortion.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>PrintKit Studio &bull; 100% Client-Side Printable Packager &bull; Independent tool not affiliated with Etsy, Inc., Gumroad, or Shopify.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
