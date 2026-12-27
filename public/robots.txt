@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://signalcraft-lab.github.io/printkit-studio/sitemap.xml
