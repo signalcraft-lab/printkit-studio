@@ -120,6 +120,12 @@ function renderLimitReport(report: MarketplaceLimitReport): void {
       <thead><tr><th>Print File</th><th>Exact Size</th><th>20 MB Status</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
+    <p class="hint-upsell" style="margin-top:12px;">
+      Need to package 10–20 listings faster with a 2026 Fee/Profit Calculator &amp; Offline Bulk Edition?
+      <a href="https://signalcraftlab.gumroad.com/l/digital-print-shop-launch-kit?utm_source=printkit_studio&amp;utm_medium=post_download&amp;utm_campaign=printkit_v1" target="_blank" rel="noopener noreferrer">
+        Get the $12 Launch Kit on Gumroad &rarr;
+      </a>
+    </p>
   `;
 }
 
